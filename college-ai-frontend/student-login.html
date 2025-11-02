@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - College AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>College AI Assistant</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="student-login.html" class="nav-link">Student Login</a>
+                <a href="faculty-login.html" class="nav-link">Faculty Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Form Section -->
+    <section class="login-form-section">
+        <div class="container">
+            <div class="login-form-container">
+                <h2>Student Login</h2>
+                <form id="studentLoginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Student Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your student email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p class="form-footer">
+                        New student? <a href="student-register.html">Register here</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('studentLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            fetch('http://localhost:8080/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password,
+                    role: 'student'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Welcome back, ' + data.user.name + '!');
+                    // Store the token and redirect to student dashboard
+                    localStorage.setItem('userToken', data.token);
+                    localStorage.setItem('userRole', 'student');
+                    window.location.href = 'student-dashboard.html';
+                } else {
+                    alert('Login failed: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Login failed. Please try again.');
+            });
+        });
+    </script>
+</body>
+</html>

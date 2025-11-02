@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - College AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>College AI Assistant</h1>
+                <p>Your intelligent campus companion for academic success</p>
+                
+                <div class="login-tabs">
+                    <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchTab('register')">Register</button>
+                </div>
+            </div>
+
+            <div class="login-body">
+                <div id="login-tab">
+                    <div class="user-type-selector">
+                        <button class="user-type-btn active" onclick="selectUserType('student')">Student</button>
+                        <button class="user-type-btn" onclick="selectUserType('faculty')">Faculty</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your college email" value="2121">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password">
+                    </div>
+
+                    <button class="login-btn" onclick="login()">Login to Account</button>
+
+                    <div class="social-login">
+                        <p>Or continue with</p>
+                        <div class="social-buttons">
+                            <button class="social-btn">Google</button>
+                            <button class="social-btn">Microsoft</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="register-tab" style="display: none;">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">College Email</label>
+                        <input type="email" id="reg-email" placeholder="Enter your college email">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" placeholder="Create a password">
+                    </div>
+                    <div class="user-type-selector">
+                        <button class="user-type-btn active" onclick="selectRegUserType('student')">Student</button>
+                        <button class="user-type-btn" onclick="selectRegUserType('faculty')">Faculty</button>
+                    </div>
+                    <button class="login-btn" onclick="register()">Create Account</button>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2025 College AI Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUserType = 'student';
+        let currentRegUserType = 'student';
+
+        function switchTab(tab) {
+            document.getElementById('login-tab').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('register-tab').style.display = tab === 'register' ? 'block' : 'none';
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function selectUserType(type) {
+            if (type === 'student') {
+                window.location.href = 'student-login.html';
+            } else if (type === 'faculty') {
+                window.location.href = 'faculty-login.html';
+            }
+        }
+
+        function selectRegUserType(type) {
+            if (type === 'student') {
+                window.location.href = 'student-register.html';
+            } else if (type === 'faculty') {
+                window.location.href = 'faculty-register.html';
+            }
+        }
+
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email && password) {
+                // Simulate login
+                alert(`Login successful as ${currentUserType}! Redirecting to dashboard...`);
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+
+        function register() {
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            
+            if (fullname && email && password) {
+                alert(`Registration successful as ${currentRegUserType}! Please login.`);
+                switchTab('login');
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+
+        // Add enter key functionality
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (document.getElementById('login-tab').style.display !== 'none') {
+                    login();
+                } else {
+                    register();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

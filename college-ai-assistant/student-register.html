@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - College AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Student Registration</h1>
+                <p>Create your student account</p>
+            </div>
+
+            <div class="login-body">
+                <div id="register-form">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Student Email</label>
+                        <input type="email" id="email" placeholder="Enter your student email">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" placeholder="Confirm your password">
+                    </div>
+
+                    <button class="login-btn" onclick="register()">Create Account</button>
+
+                    <div class="switch-type">
+                        <p>Are you a faculty member? <a href="faculty-register.html">Register as Faculty</a></p>
+                        <p>Already have an account? <a href="student-login.html">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2025 College AI Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function register() {
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (fullname && email && password && confirmPassword) {
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                alert('Student registration successful! Please login.');
+                window.location.href = 'student-login.html';
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+
+        // Add enter key functionality
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                register();
+            }
+        });
+    </script>
+</body>
+</html>

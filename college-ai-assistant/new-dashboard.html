@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College AI Assistant - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f8f9fe;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .app-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .app-logo {
+            width: 48px;
+            height: 48px;
+            background: #6c5ce7;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-details h1 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .app-details p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #6c5ce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .stat-title {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Main Content Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        /* AI Chat Section */
+        .chat-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .chat-header .status {
+            background: #6c5ce7;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .you-message {
+            background: #6c5ce7;
+            color: white;
+            margin-left: auto;
+        }
+
+        .ai-message {
+            background: #f8f9fe;
+            margin-right: auto;
+        }
+
+        .message-input {
+            display: flex;
+            gap: 10px;
+            background: #f8f9fe;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .message-input input {
+            flex-grow: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            outline: none;
+        }
+
+        .send-btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            background: #f8f9fe;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #ecedf7;
+        }
+
+        /* Right Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .attendance-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .export-btn {
+            color: #6c5ce7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .calendar-day:hover:not(.header):not(.empty) {
+            transform: scale(1.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-color: #6c5ce7;
+        }
+
+        .calendar-day.today {
+            border: 2px solid #6c5ce7;
+            font-weight: bold;
+        }
+
+        .calendar-day.attended {
+            border: 1px solid #80cbc4;
+        }
+
+        .calendar-day.absent {
+            border: 1px solid #ef9a9a;
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+            cursor: default;
+        }
+
+        .calendar-day.header {
+            font-weight: bold;
+            color: #666;
+        }
+
+        .upcoming-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .schedule-list {
+            list-style: none;
+        }
+
+        .schedule-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .tag-list {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background: #f8f9fe;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .tag:hover {
+            background: #ecedf7;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="app-info">
+                <div class="app-logo">
+                    <img src="logo.png" alt="College AI" width="32" height="32">
+                </div>
+                <div class="app-details">
+                    <h1>College AI Assistant</h1>
+                    <p>Your all-in-one academic companion</p>
+                </div>
+            </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <button id="aboutBtn" class="export-btn" style="margin-right:8px;">About</button>
+                    <button id="contactBtn" class="export-btn">Contact</button>
+                </div>
+            <div class="user-profile">
+                <div class="user-avatar" id="user-avatar">P</div>
+                <div class="user-info">
+                    <div class="user-name" id="user-name">Professor Johnson</div>
+                    <div class="role">Administrator</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-title">Students</div>
+                <div class="stat-value">1,248</div>
+            </div>
+
+                <!-- Footer area contains About & Contact sections and a place where clicked buttons move to -->
+                <footer id="siteFooter" style="max-width:1400px;margin:24px auto;padding:20px;">
+                    <div id="aboutSection" style="background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);">
+                        <h3>About</h3>
+                        <p>This College AI Assistant helps manage schedules, attendance and academic resources.</p>
+                    </div>
+
+                    <div id="contactSection" style="background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);">
+                        <h3>Contact</h3>
+                        <p>For support, email: support@collegeai.example or call +1-555-0123</p>
+                    </div>
+
+                    <div id="movedButtons" style="display:flex;gap:10px;align-items:center;">
+                        <!-- clicked buttons will be moved here -->
+                    </div>
+                </footer>
+            <div class="stat-card">
+                <div class="stat-title">Faculty</div>
+                <div class="stat-value">68</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Attendance</div>
+                <div class="stat-value">94%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Performance</div>
+                <div class="stat-value">87%</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-grid">
+            <!-- AI Chat Section -->
+            <div class="chat-section">
+                <div class="chat-header">
+                    <img src="ai-icon.png" alt="AI" width="24" height="24">
+                    <h2>AI Assistant</h2>
+                    <span class="status">Online</span>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai-message">
+                        Hello Professor! How can I assist you today? I can help with schedules, resources, student data, and more.
+                    </div>
+                    <div class="message you-message">
+                        Can you show me this week's schedule?
+                    </div>
+                    <div class="message ai-message">
+                        Here's your schedule for the week:
+                        Mon: Algorithms (9-11am), Office Hours (2-4pm)
+                        Tue: Data Structures (9-11pm)
+                        Wed: Faculty Meeting (10am), Algorithms Lab (1-3pm)
+                        Thu: Data Structures Lab (9-11am)
+                        Fri: Research Work
+                    </div>
+                </div>
+
+                <div class="message-input">
+                    <input type="text" placeholder="Ask me anything..." id="chat-input">
+                    <button class="send-btn" onclick="sendMessage()">Send</button>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="handleQuickAction('report')">
+                        <span>📄 Create Report</span>
+                    </button>
+                    <button class="action-btn" onclick="handleQuickAction('event')">
+                        <span>📅 Add Event</span>
+                    </button>
+                    <button class="action-btn" onclick="handleQuickAction('students')">
+                        <span>👥 Student Data</span>
+                    </button>
+                    <button class="action-btn" onclick="handleQuickAction('resources')">
+                        <span>📚 Resources</span>
+                    </button>
+                </div>
+
+                <script>
+                    function handleQuickAction(action) {
+                        const input = document.getElementById('chat-input');
+                        switch(action) {
+                            case 'report':
+                                input.value = "Generate a performance report for my classes";
+                                break;
+                            case 'event':
+                                input.value = "Schedule a new class event";
+                                break;
+                            case 'students':
+                                input.value = "Show me student attendance statistics";
+                                break;
+                            case 'resources':
+                                input.value = "List available course materials";
+                                break;
+                        }
+                        sendMessage();
+                    }
+                </script>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="sidebar">
+                <!-- Attendance Section -->
+                <div class="attendance-section">
+                    <div class="section-header">
+                            <h3>Attendance Tracker</h3>
+                            <button id="exportBtn" class="export-btn">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+
+                    <div class="calendar-header">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <h4 id="calendarTitle">Month</h4>
+                            <div class="calendar-nav">
+                                <button id="prevMonth">&lt;</button>
+                                <button id="nextMonth">&gt;</button>
+                            </div>
+                        </div>
+                        <div id="attendanceSummary" style="margin-top:12px;color:#444;font-size:14px;"></div>
+                    </div>
+
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Calendar will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="upcoming-section">
+                    <div class="section-header">
+                        <h3>Upcoming Events</h3>
+                        <button>+</button>
+                    </div>
+                    
+                    <div class="tag-list">
+                        <span class="tag">Upcoming events</span>
+                        <span class="tag">Student performance</span>
+                        <span class="tag">Generate report</span>
+                        <span class="tag">Course materials</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize user data
+        window.onload = function() {
+            const userType = localStorage.getItem('userType');
+            const userName = localStorage.getItem('userName');
+            
+            if (!userType || !userName) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('user-name').textContent = userName;
+            document.getElementById('user-avatar').textContent = userName[0].toUpperCase();
+            
+            initializeCalendar();
+        };
+
+        // helper to append messages to chat area
+        function appendMessage(type, text) {
+            const messagesDiv = document.getElementById('chat-messages');
+            const el = document.createElement('div');
+            if (type === 'you') {
+                el.className = 'message you-message';
+            } else {
+                el.className = 'message ai-message';
+            }
+            // preserve newlines
+            el.textContent = text;
+            messagesDiv.appendChild(el);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // sendMessage: calls backend /api/ai/chat if available, otherwise fallback
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            appendMessage('you', message);
+            input.value = '';
+
+            // Try backend AI endpoint
+            try {
+                const res = await fetch('http://localhost:8080/api/ai/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.response) {
+                        appendMessage('ai', data.response);
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn('AI backend not reachable, using local fallback:', err.message);
+            }
+
+            // Local fallback
+            appendMessage('ai', localAiResponder(message));
+        }
+
+        function localAiResponder(message) {
+            const lowerMsg = message.toLowerCase();
+            if (lowerMsg.includes('schedule')) {
+                return `Here's your schedule for the week:\nMon: Algorithms (9-11am), Office Hours (2-4pm)\nTue: Data Structures (9-11am)\nWed: Faculty Meeting (10am), Algorithms Lab (1-3pm)\nThu: Data Structures Lab (9-11am)\nFri: Research Work`;
+            }
+            if (lowerMsg.includes('attendance')) {
+                return 'Current attendance rate is 94%. Use Export to download a CSV with per-day status.';
+            }
+            if (lowerMsg.includes('performance')) {
+                return 'Overall student performance is at 87%. I can show a course-level breakdown if requested.';
+            }
+            if (lowerMsg.includes('report')) {
+                return 'Which report would you like? Attendance, Performance, or Course Progress?';
+            }
+            if (lowerMsg.includes('event')) {
+                return 'Provide the event title and date and I will add it for you.';
+            }
+            return "I'm here to help — ask me about schedules, attendance, performance, events, or student data.";
+        }
+
+        // Attendance data holder for current month view
+        let attendanceData = [];
+        let calendarViewDate = new Date(); // current view (month/year)
+
+        function initializeCalendar(viewDate = new Date()) {
+            const grid = document.getElementById('calendar-grid');
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            grid.innerHTML = '';
+
+            // Add day headers
+            days.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day header';
+                dayHeader.textContent = day;
+                grid.appendChild(dayHeader);
+            });
+
+            const now = new Date();
+            const month = viewDate.getMonth();
+            const year = viewDate.getFullYear();
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Set calendar title
+            const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+            document.getElementById('calendarTitle').textContent = `${months[month]} ${year}`;
+
+            attendanceData = [];
+
+            // Add empty slots
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day empty';
+                grid.appendChild(emptyDay);
+            }
+
+            // Fill days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'calendar-day';
+                dayDiv.textContent = day;
+
+                const dateObj = new Date(year, month, day);
+                // For past days (including today), simulate attendance; future days left blank
+                if (dateObj <= now) {
+                    // Use deterministic pseudo-random based on date for reproducibility
+                    const seed = year * 10000 + (month+1) * 100 + day;
+                    const rand = ((seed * 9301 + 49297) % 233280) / 233280; // simple LCG
+                    const attended = rand > 0.12; // ~88% attendance
+
+                    attendanceData.push({ date: dateObj.toISOString().slice(0,10), status: attended ? 'Present' : 'Absent' });
+
+                    if (attended) {
+                        dayDiv.classList.add('attended');
+                        dayDiv.style.background = '#e9f7ef';
+                        dayDiv.style.color = '#0b8043';
+                    } else {
+                        dayDiv.classList.add('absent');
+                        dayDiv.style.background = '#fff1f0';
+                        dayDiv.style.color = '#c41d1d';
+                    }
+                } else {
+                    attendanceData.push({ date: dateObj.toISOString().slice(0,10), status: 'Future' });
+                    dayDiv.style.opacity = '0.6';
+                }
+
+                if (day === now.getDate() && month === now.getMonth() && year === now.getFullYear()) {
+                    dayDiv.classList.add('today');
+                }
+
+                dayDiv.addEventListener('click', () => {
+                    if (dateObj <= now) showAttendanceDetails(day, month, year);
+                });
+
+                grid.appendChild(dayDiv);
+            }
+
+            // Compute and show summary (only counting Present/Absent)
+            const pastDays = attendanceData.filter(d => d.status !== 'Future');
+            const presentCount = pastDays.filter(d => d.status === 'Present').length;
+            const totalCount = pastDays.length;
+            const pct = totalCount ? ((presentCount/totalCount)*100).toFixed(1) : '0.0';
+            const summaryEl = document.getElementById('attendanceSummary');
+            summaryEl.textContent = `This month: ${presentCount}/${totalCount} days (${pct}%)`;
+
+            // wire export button
+            const exportBtn = document.getElementById('exportBtn');
+            if (exportBtn) {
+                exportBtn.onclick = exportAttendanceCSV;
+            }
+
+            // month navigation
+            document.getElementById('prevMonth').onclick = () => { calendarViewDate = new Date(year, month-1, 1); initializeCalendar(calendarViewDate); };
+            document.getElementById('nextMonth').onclick = () => { calendarViewDate = new Date(year, month+1, 1); initializeCalendar(calendarViewDate); };
+        }
+
+        function showAttendanceDetails(day, month, year) {
+            const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+            const dateStr = `${months[month]} ${day}, ${year}`;
+            const iso = new Date(year, month, day).toISOString().slice(0,10);
+
+            const record = attendanceData.find(d => d.date === iso);
+            if (!record) {
+                alert(`${dateStr}\nNo data available.`);
+                return;
+            }
+
+            if (record.status === 'Future') {
+                alert(`${dateStr}\nThis date is in the future.`);
+                return;
+            }
+
+            // simulate classes attended details
+            const totalClasses = 5;
+            const attendedClasses = record.status === 'Present' ? Math.max(3, Math.floor(Math.random()*3)+3) : Math.floor(Math.random()*2);
+            const attendance = ((attendedClasses/totalClasses)*100).toFixed(0);
+            const details = `Date: ${dateStr}\nStatus: ${record.status}\nClasses Attended: ${attendedClasses}/${totalClasses}\nAttendance Rate: ${attendance}%`;
+            alert(details);
+        }
+
+        function exportAttendanceCSV() {
+            if (!attendanceData || attendanceData.length === 0) {
+                alert('No attendance data to export');
+                return;
+            }
+
+            let csv = 'date,status\n';
+            attendanceData.forEach(r => {
+                csv += `${r.date},${r.status}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `attendance_${calendarViewDate.getFullYear()}_${calendarViewDate.getMonth()+1}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        // Move clicked header button to footer and scroll into view
+        function moveButtonToFooterAndScroll(buttonId, sectionId) {
+            const btn = document.getElementById(buttonId);
+            const moved = document.getElementById('movedButtons');
+            const section = document.getElementById(sectionId);
+            if (!btn || !moved || !section) return;
+
+            // Move the actual button element to footer for visual effect
+            moved.appendChild(btn);
+
+            // Smooth scroll to the target section
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Wire About/Contact header buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            const aboutBtn = document.getElementById('aboutBtn');
+            const contactBtn = document.getElementById('contactBtn');
+            if (aboutBtn) aboutBtn.addEventListener('click', () => moveButtonToFooterAndScroll('aboutBtn','aboutSection'));
+            if (contactBtn) contactBtn.addEventListener('click', () => moveButtonToFooterAndScroll('contactBtn','contactSection'));
+        });
+
+        // Handle Enter key in chat
+        document.getElementById('chat-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

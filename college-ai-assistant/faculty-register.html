@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Registration - College AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Faculty Registration</h1>
+                <p>Create your faculty account</p>
+            </div>
+
+            <div class="login-body">
+                <div id="register-form">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Faculty Email</label>
+                        <input type="email" id="email" placeholder="Enter your faculty email">
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" placeholder="Enter your department">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" placeholder="Confirm your password">
+                    </div>
+
+                    <button class="login-btn" onclick="register()">Create Account</button>
+
+                    <div class="switch-type">
+                        <p>Are you a student? <a href="student-register.html">Register as Student</a></p>
+                        <p>Already have an account? <a href="faculty-login.html">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2025 College AI Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function register() {
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const department = document.getElementById('department').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (fullname && email && department && password && confirmPassword) {
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                alert('Faculty registration successful! Please login.');
+                window.location.href = 'faculty-login.html';
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+
+        // Add enter key functionality
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                register();
+            }
+        });
+    </script>
+</body>
+</html>
